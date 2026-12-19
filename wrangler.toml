@@ -1,0 +1,8 @@
+name = "cspj-ai-proxy"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# 变量请在 Cloudflare 控制台 → Settings → Variables and Secrets 里加（都选 Secret）：
+#   UPSTREAM_BASE = https://你的中转站域名/v1
+#   UPSTREAM_KEY  = 你的 API Key
+#   ALLOW_ORIGIN  = https://lxy-code-c.github.io   （可选，限制来源）
