@@ -1,0 +1,10 @@
+{
+  "name": "cspj-ai-proxy",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "给 CSP-J 出题页用的 OpenAI 兼容中转（Cloudflare Worker）",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs"
+  }
+}
