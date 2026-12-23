@@ -1,0 +1,33 @@
+name: CI
+
+# 这个仓里只有 Node 与一个 Worker 入口，没有构建步骤，
+# 所以 CI 就做两件事：跑测试、检查线上配置里别把来源限制放开成 *。
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: 跑测试
+        run: npm test
+      - name: 语法检查
+        run: node --check src/index.js
+      - name: 检查 wrangler.toml 没把来源放开成 *
+        run: |
+          if grep -Eqi '^\s*ALLOW_ORIGIN\s*=\s*"\*"' wrangler.toml; then
+            echo "ALLOW_ORIGIN 不能是 *（那样任何人拿到地址就能用你的 Key）"
+            exit 1
+          fi
+          echo '来源限制检查通过'
